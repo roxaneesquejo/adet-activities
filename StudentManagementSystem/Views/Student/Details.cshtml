@@ -1,0 +1,12 @@
+@model StudentManagementSystem.Models.StudentModel
+
+<div>
+    <h4>Student Information</h4>
+    <p><strong>Student ID:</strong> @Model.StudentId</p>
+    <p><strong>Full Name:</strong> @Model.FullName</p>
+    <p><strong>Course:</strong> @Model.Course</p>
+    <p><strong>Year Level:</strong> @Model.YearLevel</p>
+    <p><strong>Email:</strong> @Model.Email</p>
+</div>
+
+<a asp-action="Index" class="btn btn-primary mt-2">Back</a>

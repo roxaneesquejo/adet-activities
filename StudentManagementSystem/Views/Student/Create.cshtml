@@ -1,0 +1,41 @@
+@model StudentManagementSystem.Models.StudentModel
+
+@{
+    ViewData["Title"] = "Add student";
+}
+
+<h2>Student Management System</h2>
+
+<form asp-controller="Student" asp-action="Create" method="Post">
+    <div>
+        <label asp-for="StudentId">Student ID</label>
+        <input asp-for="StudentId" class="form-control"/>
+        <span asp-validation-for="StudentId" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="FullName">Full Name</label>
+        <input asp-for="FullName" class="form-control"/>
+        <span asp-validation-for="FullName" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="Course">Course</label>
+        <input asp-for="Course" class="form-control"/>
+        <span asp-validation-for="Course" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="YearLevel">Year Level</label>
+        <input asp-for="YearLevel" class="form-control"/>
+        <span asp-validation-for="YearLevel" class="text-danger"></span>
+    </div>
+    
+    <div>
+        <label asp-for="Email">Email</label>
+        <input asp-for="Email" class="form-control"/>
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    
+    <button type="submit" class="btn btn-primary mt-3">Submit</button>
+</form>

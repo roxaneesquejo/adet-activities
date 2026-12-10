@@ -1,0 +1,44 @@
+@model IReadOnlyList<StudentManagementSystem.Models.StudentModel>
+
+@{
+    ViewData["Title"] = "Registered Students";
+}
+
+<h1>List of Registered Students</h1>
+<a asp-action="Create" class="btn btn-primary mt-2">Register</a>
+
+
+@if (Model.Count == 0)
+{
+    <p>No registered students yet. Add a student.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>Full Name</th>
+                <th>Course</th>
+                <th>Year Level</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (StudentModel student in Model)
+            {
+                <tr>
+                    <td>@student.StudentId</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@student.StudentId">
+                            @student.FullName
+                        </a>
+                    </td>
+                    <td>@student.Course</td>
+                    <td>@student.YearLevel</td>
+                    <td>@student.Email</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
